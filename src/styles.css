@@ -30,7 +30,7 @@ input[type='text'] {
     height: 10px;
 }
 
-.removeButton {
+.removeButton, .swapButton {
     font-size: 9pt;
     width: 25px;
     padding: 0;

@@ -5,7 +5,6 @@ let presetTable = document.getElementById('presetTable')
 let drawerDelayInput = document.getElementById('drawerDelay')
 let versionParagraph = document.getElementById('version')
 
-
 function addNewPreset() {
     persistPresets()
     getPresetsFromStorage(
@@ -36,6 +35,28 @@ function removePreset(presetId) {
     persistPresets()
 }
 
+function swapPresets(fromId, toId) {
+    persistPresets()
+    getPresetsFromStorage(
+        function (presets) {
+            const from = presets[fromId]
+            const to = presets[toId]
+
+            const fromOrder = from.orderValue
+            from.orderValue = to.orderValue
+            to.orderValue = fromOrder
+
+            storePresets(presets, () => {
+                window.location.reload()
+            })
+        },
+        function (err) {
+            const errorMessage = "Couldn't load presets for reordering: " + err
+            console.log(errorMessage)
+        }
+    )
+}
+
 function constructOptions(presets, calendars) {
     let trHeader = document.createElement('tr')
     const presetIds = Object.keys(presets)
@@ -54,7 +75,7 @@ function constructOptions(presets, calendars) {
         presetNameInput.onchange = persistPresets
 
         let removeButton = document.createElement('button')
-                removeButton.innerText = '⛔'
+        removeButton.innerText = '⛔'
         removeButton.className = 'removeButton'
         removeButton.type = 'button'
         removeButton.onclick = () => {
@@ -67,8 +88,24 @@ function constructOptions(presets, calendars) {
             )
                 removePreset(presetId)
         }
+
+        let swapButton = document.createElement('button')
+        swapButton.innerText = '↔️'
+        swapButton.className = 'swapButton'
+        swapButton.type = 'button'
+        swapButton.onclick = () => {
+            const swapIdx = Number.parseInt(
+                prompt(
+                    'What preset index do you want to swap with? (1, 2, 3, ...)'
+                )
+            )
+            if (!Number.isNaN(swapIdx))
+                swapPresets(presetId, presetIds[swapIdx - 1])
+        }
+
         th.appendChild(presetNameInput)
         th.appendChild(removeButton)
+        th.appendChild(swapButton)
     })
     let thCalendarNameHeader = document.createElement('th')
     thCalendarNameHeader.className = 'calendarName'
