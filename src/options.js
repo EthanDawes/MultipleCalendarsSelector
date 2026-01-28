@@ -52,11 +52,9 @@ function constructOptions(presets, calendars) {
         presetNameInput.setAttribute('presetId', presetId)
         presetNameInput.value = presets[presetId].name
         presetNameInput.onchange = persistPresets
+
         let removeButton = document.createElement('button')
-        let removeIcon = document.createElement('img')
-        removeIcon.classList = 'removeIcon'
-        removeIcon.src = '../images/remove.png'
-        removeButton.appendChild(removeIcon)
+                removeButton.innerText = '⛔'
         removeButton.className = 'removeButton'
         removeButton.type = 'button'
         removeButton.onclick = () => {

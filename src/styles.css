@@ -29,3 +29,9 @@ input[type='text'] {
 .removeIcon {
     height: 10px;
 }
+
+.removeButton {
+    font-size: 9pt;
+    width: 25px;
+    padding: 0;
+}
