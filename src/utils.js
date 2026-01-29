@@ -146,6 +146,14 @@ function calendarJQObjectsFromNames(calendarNames, allCalendarObjects) {
     })
 }
 
+function sortedPresetIds(presets) {
+    let presetIds = Object.keys(presets)
+    presetIds.sort((a, b) => {
+        return presets[a].orderValue - presets[b].orderValue
+    })
+    return presetIds
+}
+
 // Analytics
 
 function getAnalyticsService() {

@@ -75,8 +75,7 @@ async function initCalendars(presets) {
         storePresets(presets)
     }
 
-    const presetIds = Object.keys(presets)
-    presetIds.sort((a, b) => presets[a].orderValue - presets[b].orderValue)
+    const presetIds = sortedPresetIds(presets)
     initShortcuts(presetIds)
 
     debugMessage =

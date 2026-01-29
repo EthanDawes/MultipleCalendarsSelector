@@ -38,10 +38,7 @@ function removePreset(presetId) {
 
 function constructOptions(presets, calendars) {
     let trHeader = document.createElement('tr')
-    const presetIds = Object.keys(presets)
-    presetIds.sort((a, b) => {
-        return presets[a].orderValue - presets[b].orderValue
-    })
+    const presetIds = sortedPresetIds(presets)
 
     presetIds.forEach(function (presetId) {
         let th = document.createElement('th')

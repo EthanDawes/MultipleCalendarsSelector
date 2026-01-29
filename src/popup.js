@@ -46,10 +46,7 @@ function buildPopup() {
 
     getPresetsFromStorage(
         function (presets) {
-            let presetIds = Object.keys(presets)
-            presetIds.sort((a, b) => {
-                return presets[a].orderValue - presets[b].orderValue
-            })
+            let presetIds = sortedPresetIds(presets)
             presetIds.forEach(function (presetId) {
                 let presetFocusButton = document.createElement('button')
                 presetSpan.appendChild(presetFocusButton)
@@ -61,7 +58,7 @@ function buildPopup() {
                         function (tabs) {
                             chrome.scripting.executeScript({
                                 target: {tabId: tabs[0].id},
-                                func:focusCalendars,
+                                func: focusCalendars,
                                 args: [presetId]
                             })
                         }
