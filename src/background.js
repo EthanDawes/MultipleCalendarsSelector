@@ -1,6 +1,6 @@
 'use strict'
 
-importScripts("utils.js")
+importScripts('utils.js')
 
 const currentPackageVersion = chrome.runtime.getManifest().version
 const storageIdForLastSeenPackageVersion = 'lastSeenPackageVersion'
@@ -27,7 +27,35 @@ function main() {
         )
     })
 
+    chrome.alarms.onAlarm.addListener(async (alarm) => {
+        const tabs = await chrome.tabs.query({
+            url: 'https://calendar.google.com/*',
+        })
+        getPresetsFromStorage(function (presets) {
+            let presetIds = sortedPresetIds(presets)
+            chrome.scripting.executeScript({
+                target: { tabId: tabs[0].id },
+                func: focusCalendars,
+                args: [presetIds[1]], // Assumes my 'options' calendar is second
+            })
+            // TODO: set calendar group to be opened next if calendar tab not opened?
+        })
+    })
+
     checkForVersionUpgrade()
+    checkAlarmState()
+}
+
+async function checkAlarmState() {
+    // At the start of each day, re-enable "options" calendar so I don't forget when planning my day
+    const alarm = await chrome.alarms.get('review-alarm')
+
+    if (!alarm) {
+        await chrome.alarms.create('review-alarm', {
+            when: new Date().setHours(23, 0, 0, 0), // 11pm
+            periodInMinutes: 24 * 60, // daily
+        })
+    }
 }
 
 function persistPackageVersion(versionToPersist, callback) {

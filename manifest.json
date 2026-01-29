@@ -22,10 +22,14 @@
     },
     "permissions": [
         "activeTab",
+        "alarms",
         "tabs",
         "declarativeContent",
         "storage",
         "scripting"
+    ],
+    "host_permissions": [
+        "https://calendar.google.com/*"
     ],
     "options_page": "src/options.html",
     "background": {
